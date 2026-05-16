@@ -1,0 +1,44 @@
+services:
+  php:
+    image: easy-php:8.1
+    networks:
+      - local_public
+    ports:
+      - "29501:9501"
+    volumes:
+      - ./:/var/www
+      - ./php/php.ini:/usr/local/etc/php/php.ini
+    restart: always
+  redis:
+    image: redis:6.0
+    volumes:
+      - ./redis/data:/rdb
+      - ./redis/conf/redis.conf:/etc/redis/redis.conf
+    command: [ "redis-server" , "/etc/redis/redis.conf" ]
+    networks:
+      - local_public
+    restart: always
+  rabbitmq:
+    image: rabbitmq:3.12.6-management
+    restart: always
+    hostname: rabbitserver
+    environment:
+      # 默认虚拟机名
+      RABBITMQ_DEFAULT_VHOST: admin_vhost
+      # 用户名
+      RABBITMQ_DEFAULT_USER: root
+      # 密码
+      RABBITMQ_DEFAULT_PASS: root
+      # 指定自定义插件目录
+      RABBITMQ_PLUGINS_DIR: '/plugins:/myplugins'
+    ports:
+      - "6672:5672"
+      - "25672:15672"
+    volumes:
+      - ./mq/data:/var/lib/rabbitmq
+      - ./myplugins:/myplugins
+    networks:
+      - local_public
+networks:
+  local_public:
+    external: true
