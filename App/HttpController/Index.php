@@ -4,13 +4,13 @@
 namespace App\HttpController;
 
 
-use App\Lib\rabbitmq\MqJob;
-use App\Utility\RabbitQueue;
+use App\Utility\EasyLock;
 use App\Utility\RsQueue;
 use EasySwoole\Component\Timer;
 use EasySwoole\EasySwoole\Config;
 use EasySwoole\Http\AbstractInterface\Controller;
 use EasySwoole\Queue\Job;
+use EasySwoole\Redis\Redis;
 
 class Index extends Controller
 {
@@ -20,10 +20,28 @@ class Index extends Controller
         \EasySwoole\RedisPool\RedisPool::invoke(function (\EasySwoole\Redis\Redis $redis) {
             $redis->set('T', time());
         },'redis');
+        $goodsId = 1;
+        $lockKey = "lock:goods:{$goodsId}";
+
+        // 实例化锁，设置过期时间 6 秒
+        $lock = new EasyLock($lockKey, 12);
+
+        // 尝试加锁
+        if (!$lock->lock()) {
+            $this->writeJson(400, null, '抢购火爆，请稍后再试');
+            return;
+        }
+        try {
+            \co::sleep(30);
+        } finally {
+            $lock->unlock();
+        }
         Timer::getInstance()->loop(3000, function () {
             $job = new Job();
             $job->setJobData(['time' => \time()]);
             RsQueue::getInstance()->producer('redis')->push($job);
+            $redis = new Redis(new \EasySwoole\Redis\Config(Config::getInstance()->getConf('REDIS')));
+            $redis->set('T', time());
 
             // $job = new MqJob();
             // $job->setJobData('composer hello word'.date('Y-m-d H:i:s', time()));
