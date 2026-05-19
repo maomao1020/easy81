@@ -43,6 +43,13 @@ return [
         'password' => 'root',
         'vhost' => 'admin_vhost'
     ],
+    'NACOS' =>[
+        'host' => 'nacos-server',
+        'port' => 8848,
+        'dataId' => 'easy',
+        'group' => 'DEFAULT_GROUP',
+        'tenant' => 'public' // 命名空间ID
+    ],
     'QUEUE'       => [
         'exchange' => 'sms_email',
         'queue'    => 'sms_email',

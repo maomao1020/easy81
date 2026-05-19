@@ -4,7 +4,8 @@
         "easyswoole/redis-pool": "^3.0",
         "easyswoole/queue": "^4.8",
         "php-amqplib/php-amqplib": "^3.7",
-        "swoole/ide-helper": "@dev"
+        "swoole/ide-helper": "@dev",
+        "yurunsoft/nacos-php": "^1.0"
     },
     "autoload": {
         "psr-4": {

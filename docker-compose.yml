@@ -42,3 +42,4 @@ services:
 networks:
   local_public:
     external: true
+    name: local_public
