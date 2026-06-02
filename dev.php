@@ -31,7 +31,7 @@ return [
         'ignoreCategory' => []
     ],
     'REDIS'       => [
-        'host'      => 'redis',
+        'host'      => 'redis-server',
         'port'      => '6379',
         'db'        => 3,
         'serialize' => \EasySwoole\Redis\Config::SERIALIZE_NONE

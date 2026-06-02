@@ -81,8 +81,8 @@ class EasyLock
                     end
                 LUA;
                 // 调用 Lua 脚本进行续命
-                echo $childRedis->ttl($this->lockKey);
                 $res = $childRedis->rawCommand(['EVAL', $luaScript, 1, $this->lockKey, $this->token, $this->expire]);
+                echo sprintf('%s %s', Coroutine::getCid(), $childRedis->ttl($this->lockKey));
 
                 if ($res === 1) {
                     // 实际生产环境建议对接 EasySwoole 的 Logger 组件

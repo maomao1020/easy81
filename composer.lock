@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b220307f7520a58473943c05f5d5f29c",
+    "content-hash": "fd19c17d573ec5c78c271dd87e969973",
     "packages": [
         {
             "name": "doctrine/instantiator",
@@ -1031,6 +1031,70 @@
                 "source": "https://github.com/easy-swoole/redis-pool/tree/3.0.4"
             },
             "time": "2024-09-24T08:52:56+00:00"
+        },
+        {
+            "name": "easyswoole/rpc",
+            "version": "6.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/easy-swoole/rpc.git",
+                "reference": "ab8dfd8de3a95e2f01e144fd4d280b51a1b3f479"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/easy-swoole/rpc/zipball/ab8dfd8de3a95e2f01e144fd4d280b51a1b3f479",
+                "reference": "ab8dfd8de3a95e2f01e144fd4d280b51a1b3f479",
+                "shasum": "",
+                "mirrors": [
+                    {
+                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "easyswoole/component": "^2.3",
+                "easyswoole/utility": "^1.3",
+                "ext-json": ">=1.0",
+                "ext-openssl": ">=7.1",
+                "ext-sockets": "*",
+                "ext-swoole": ">=4.4.5",
+                "php": ">=8.1.0"
+            },
+            "require-dev": {
+                "easyswoole/phpunit": "^1.0",
+                "easyswoole/swoole-ide-helper": "^1.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "EasySwoole\\Rpc\\": "src/",
+                    "EasySwoole\\Rpc\\Tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "YF",
+                    "email": "291323003@qq.com"
+                }
+            ],
+            "description": "An efficient swoole framework",
+            "homepage": "https://www.easyswoole.com/",
+            "keywords": [
+                "async",
+                "easyswoole",
+                "framework",
+                "swoole"
+            ],
+            "support": {
+                "issues": "https://github.com/easy-swoole/rpc/issues",
+                "source": "https://github.com/easy-swoole/rpc/tree/6.x"
+            },
+            "time": "2025-01-15T16:14:27+00:00"
         },
         {
             "name": "easyswoole/socket",
@@ -3608,6 +3672,97 @@
             "time": "2020-09-28T06:39:44+00:00"
         },
         {
+            "name": "simps/mqtt",
+            "version": "v2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/simps/mqtt.git",
+                "reference": "7faf34fd7e53d179eb45ace04991d9015fdb80ae"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/simps/mqtt/zipball/7faf34fd7e53d179eb45ace04991d9015fdb80ae",
+                "reference": "7faf34fd7e53d179eb45ace04991d9015fdb80ae",
+                "shasum": "",
+                "mirrors": [
+                    {
+                        "url": "https://mirrors.aliyun.com/composer/dists/%package%/%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": ">=7.1"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.0",
+                "phpstan/phpstan": "^1.0",
+                "phpunit/phpunit": "^8.5",
+                "simps/mqtt-cli": "*",
+                "swoole/ide-helper": ">=4.4.20"
+            },
+            "suggest": {
+                "ext-swoole": "The ext-swoole >= v4.4.20 or v4.5.3 needs to be loaded when using the MQTT Client."
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.x-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/constants.php"
+                ],
+                "psr-4": {
+                    "Simps\\MQTT\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Lu Fei",
+                    "email": "lufei@simps.io"
+                }
+            ],
+            "description": "MQTT Protocol Analysis and Coroutine Client for PHP",
+            "keywords": [
+                "client",
+                "coroutine",
+                "mqtt",
+                "mqtt3.1",
+                "mqtt5.0",
+                "mqtt_client",
+                "mqtt_protocol",
+                "php",
+                "simps",
+                "swoole"
+            ],
+            "support": {
+                "issues": "https://github.com/simps/mqtt/issues",
+                "source": "https://github.com/simps/mqtt/tree/v2.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://donate.qq52o.me",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/simps",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/sy-records",
+                    "type": "github"
+                }
+            ],
+            "time": "2025-01-20T07:35:07+00:00"
+        },
+        {
             "name": "swoole/ide-helper",
             "version": "dev-master",
             "source": {
@@ -3809,11 +3964,11 @@
     ],
     "packages-dev": [],
     "aliases": [],
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "stability-flags": {
         "swoole/ide-helper": 20
     },
-    "prefer-stable": false,
+    "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},

@@ -23,7 +23,7 @@ class Index extends Controller
         $goodsId = 1;
         $lockKey = "lock:goods:{$goodsId}";
 
-        // 实例化锁，设置过期时间 6 秒
+        // 实例化锁，设置过期时间 12 秒
         $lock = new EasyLock($lockKey, 12);
 
         // 尝试加锁

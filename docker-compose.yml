@@ -5,19 +5,10 @@ services:
       - local_public
     ports:
       - "29501:9501"
+      - "2883:2883"
     volumes:
       - ./:/var/www
       - ./php/php.ini:/usr/local/etc/php/php.ini
-    restart: always
-  redis:
-    image: redis:6.0
-    volumes:
-      - ./redis/data:/rdb
-      - ./redis/conf/redis.conf:/etc/redis/redis.conf
-    command: [ "redis-server" , "/etc/redis/redis.conf" ]
-    networks:
-      - local_public
-    restart: always
   rabbitmq:
     image: rabbitmq:3.12.6-management
     restart: always
